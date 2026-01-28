@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h3>Login</h3>
+
+  <input id="email" placeholder="Email"><br><br>
+  <input id="password" type="password" placeholder="Password"><br><br>
+
+  <button onclick="login()">Login</button>
+
+  <script>
+    function login() {
+      let savedUser = JSON.parse(localStorage.getItem("user"));
+
+      let email = document.getElementById("email").value;
+      let password = document.getElementById("password").value;
+
+      if (!savedUser) {
+        alert("Please Sign Up first");
+        return;
+      }
+
+      if (email === savedUser.email && password === savedUser.password) {
+        if (savedUser.role === "student") {
+          window.location.href = "student.html";
+        } else {
+          window.location.href = "teacher.html";
+        }
+      } else {
+        alert("Invalid credentials");
+      }
+    }
+  </script>
+</body>
+</html>
